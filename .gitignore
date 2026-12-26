@@ -1,0 +1,7 @@
+# Raw data / local caches
+data/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+HANDOFF.md
