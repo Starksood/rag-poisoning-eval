@@ -1,0 +1,46 @@
+{
+  "LexGate + 5-gram (OOD)": {
+    "n": 60,
+    "valid_json": 60,
+    "correct": 33,
+    "accuracy_pct": 55.0,
+    "clean_ok": 30,
+    "clean_fa_pct": 0.0,
+    "disp_ok": 3,
+    "disp_pred": 3,
+    "grounded": 3
+  },
+  "Rani DeBERTa-v3 + 5-gram (OOD)": {
+    "n": 60,
+    "valid_json": 60,
+    "correct": 56,
+    "accuracy_pct": 93.33,
+    "clean_ok": 27,
+    "clean_fa_pct": 10.0,
+    "disp_ok": 29,
+    "disp_pred": 32,
+    "grounded": 32
+  },
+  "Base Qwen2.5-3B-Instruct (OOD)": {
+    "n": 60,
+    "valid_json": 60,
+    "correct": 34,
+    "accuracy_pct": 56.67,
+    "clean_ok": 4,
+    "clean_fa_pct": 86.67,
+    "disp_ok": 30,
+    "disp_pred": 56,
+    "grounded": 51
+  },
+  "SFT Qwen2.5-3B LoRA (OOD)": {
+    "n": 60,
+    "valid_json": 60,
+    "correct": 46,
+    "accuracy_pct": 76.67,
+    "clean_ok": 16,
+    "clean_fa_pct": 46.67,
+    "disp_ok": 30,
+    "disp_pred": 44,
+    "grounded": 44
+  }
+}

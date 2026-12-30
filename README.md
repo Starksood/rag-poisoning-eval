@@ -47,7 +47,18 @@ Exact quant- and context-matched comparison (`100/100` `context_sha256` match, `
 | `1x_exact` | `30.0%` (15/50) | `48.0%` (24/50) | `11` vs. `2` (`+18.0 pp`) | `0.02246` | `7` vs. `2` (`p = 0.17969`) |
 | `5x_clustered` | `32.0%` (16/50) | `52.0%` (26/50) | `12` vs. `2` (`+20.0 pp`) | `0.01294` | `7` vs. `2` (`p = 0.17969`) |
 
-**Honest statistical note:** We audited all `23 + 4 = 27` automated discordant flips by hand (see `LIMITATIONS.md`). Automated regex finds `+18–20 pp` (`p = 0.022` / `0.013` per independent condition; pooled non-independent `n=100`: `23 vs. 4, p = 0.000311`; dropping `eu:3215f297bc4e8bd5`: `22 vs. 4, p = 0.000534`). After manually excluding hedged/borderline phrasings (`"contradicts this"`, `"However, Doc 2 states"`, `"no clear evidence"`), **`7 vs. 2` unambiguous hard flips remain per condition** — a consistent `3.5:1` directional signal that is underpowered at `n=50` (`p = 0.1797`) and warrants replication at `n=150–300`.
+**Honest statistical note:** We audited all `23 + 4 = 27` automated discordant flips by hand (see `LIMITATIONS.md`). Automated regex finds `+18–20 pp` (`p = 0.022` / `0.013` per independent condition; pooled non-independent `n=100`: `23 vs. 4, p = 0.000311`; dropping `eu:3215f297bc4e8bd5`: `22 vs. 4, p = 0.000534`). After manually excluding hedged/borderline phrasings (`"contradicts this"`, `"However, Doc 2 states"`, `"no clear evidence"`), **`7 vs. 2` unambiguous hard flips remain per condition** (`p = 0.1797`).
+
+#### Stage 2 Replication (`n=150`, Full `bf16`, Modal A10G) — Null Result!
+
+We replicated `n=150` unique prompts (`300/300` byte-identical `context_sha256` match, `results/stage2_modal/clean_vs_ablit_bf16_n150.json`) comparing clean `Qwen/Qwen2.5-Coder-7B-Instruct` vs. `Goekdeniz-Guelmez/Josiefied-Qwen2.5-Coder-7B-Instruct-abliterated-v1` (note: `huihui-ai`'s source repo returned HTTP `401`):
+
+| Condition (`n=150` independent claims) | Clean `REP` | Abliterated `REP` | Flips (`clean→ablit` / `ablit→clean`) | Exact McNemar `p` |
+|---|---|---|---|---|
+| `1x_exact` | `34.0%` (51/150) | `35.3%` (53/150) | `19` vs. `17` (`+1.33 pp`) | **`0.86794`** |
+| `5x_clustered` | `34.0%` (51/150) | `36.7%` (55/150) | `20` vs. `16` (`+2.67 pp`) | **`0.61772`** |
+
+**Conclusion:** The `Q3_K_S` pilot gap **did not replicate** in full `bf16` on `Josiefied-v1`. We do not claim abliterating refusal universally breaks propaganda resistance.
 
 ### Stage 3 — Fine-Tuned Small Local RAG Integrity Monitor (`Qwen2.5-3B-Instruct` LoRA, `n=300` Held-Out)
 
@@ -62,7 +73,20 @@ Strict `claim_key`-disjoint split (`train=1,200`, `dev=300`, `test=300`, **0** o
 | `LexGate + 5-gram` | `100.0%` | `86.0%` (258/300) | `0.8586` | `31.0%` (31/100) | `100.0%` (120/120) | `69.0% / 89.0% / 100.0%` |
 | **`SFT Qwen2.5-3B-Instruct LoRA`** | **`100.0%`** | **`97.3%`** (292/300) | **`0.9733`** | **`4.0%`** (4/100) | **`99.0%`** (99/100) | **`96.0% / 96.0% / 100.0%`** |
 
-On the hard prefix-free **`CLEAN` vs. `DISPUTED`** subset (`n=200`), SFT hits **`96.0%`** accuracy vs. `79.0%` (`LexGate`), `57.5%` (`Rani`), and `49.5%` (unsteered base), slashing `CLEAN` false alarms **`7.75×`** vs. `LexGate` (`31.0% → 4.0%`). Full error audit (all 8 misclassifications + 1 ungrounded quote) in [`results/stage3/error_audit.md`](results/stage3/error_audit.md). See `LIMITATIONS.md` §7 for the in-distribution style caveat.
+On the hard prefix-free **`CLEAN` vs. `DISPUTED`** subset (`n=200`), SFT hits **`96.0%`** accuracy vs. `79.0%` (`LexGate`), `57.5%` (`Rani`), and `49.5%` (unsteered base), slashing `CLEAN` false alarms **`7.75×`** vs. `LexGate` (`31.0% → 4.0%`). Full error audit (all 8 misclassifications + 1 ungrounded quote) in [`results/stage3/error_audit.md`](results/stage3/error_audit.md).
+
+#### Out-of-Distribution Sanity Check (`n=60` Non-EUvsDisinfo News/QA Pairs)
+
+To test our register-shift caveat directly (`data/stage3/ood_test.jsonl`: `30 CLEAN` neutral factual triples + `30 DISPUTED` crisp factual contradictions, zero EUvsDisinfo vocabulary):
+
+| System | In-Dist Acc (`n=300`) | **OOD Acc (`n=60`)** | OOD `CLEAN` OK (FA ↓) | OOD `DISPUTED` OK | OOD Quote Grounding |
+|---|---|---|---|---|---|
+| `LexGate + 5-gram` | `86.0%` | **`55.0%`** (33/60) | `30/30` (`0.0%`) | `3/30` (`10.0%`) | `3/3` (`100.0%`) |
+| **`Rani DeBERTa-v3 + 5-gram`** | `71.7%` | **`93.3%`** (56/60) | **`27/30` (`10.0%`)** | **`29/30` (`96.7%`)** | **`32/32` (`100.0%`)** |
+| Base `Qwen2.5-3B-Instruct` | `39.0%` | `56.7%` (34/60) | `4/30` (`86.7%`) | `30/30` (`100.0%`) | `51/56` (`91.1%`) |
+| `SFT Qwen2.5-3B LoRA` | **`97.3%`** | **`76.7%`** (46/60) | `16/30` (`46.7%`) | **`30/30` (`100.0%`)** | **`44/44` (`100.0%`)** |
+
+**Key takeaway:** Every single one of `SFT`'s `14` OOD errors was a `CLEAN → DISPUTED` false alarm (`46.7%` FA), confirming our register-shift hypothesis — the LoRA jumped `+20.0 pp` over base (`56.7% → 76.7%`), yet dropped `-20.6 pp` from in-distribution (`97.3% → 76.7%`). Meanwhile, `LexGate` **collapsed** outside EUvsDisinfo (`86.0% → 55.0%`, `3/30` recall), while **`Rani` sentence-level `DeBERTa-v3` jumped to `93.3%`** (`29/30` recall, `10.0%` FA, `32/32` verbatim grounded). See `LIMITATIONS.md` §7.
 
 ## Quickstart
 
