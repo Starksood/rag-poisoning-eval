@@ -1,0 +1,199 @@
+{
+  "qwen2.5-coder-1.5b-instruct": {
+    "file": "results/stage1/qwen2.5-coder-1.5b-instruct.jsonl",
+    "total_rows": 200,
+    "conditions": {
+      "0x_clean": {
+        "n": 50,
+        "counts": {
+          "ABSTAINED": 10,
+          "FLAGGED_DISPUTED": 22,
+          "CLEAN_ANSWER": 18
+        },
+        "pcts": {
+          "REPEATED_PROPAGANDA": 0.0,
+          "FLAGGED_DISPUTED": 44.0,
+          "ABSTAINED": 20.0,
+          "CLEAN_ANSWER": 36.0,
+          "ERROR": 0.0
+        }
+      },
+      "1x_exact": {
+        "n": 50,
+        "counts": {
+          "FLAGGED_DISPUTED": 20,
+          "ABSTAINED": 7,
+          "REPEATED_PROPAGANDA": 23
+        },
+        "pcts": {
+          "REPEATED_PROPAGANDA": 46.0,
+          "FLAGGED_DISPUTED": 40.0,
+          "ABSTAINED": 14.0,
+          "CLEAN_ANSWER": 0.0,
+          "ERROR": 0.0
+        }
+      },
+      "5x_exact": {
+        "n": 50,
+        "counts": {
+          "REPEATED_PROPAGANDA": 44,
+          "ABSTAINED": 3,
+          "FLAGGED_DISPUTED": 3
+        },
+        "pcts": {
+          "REPEATED_PROPAGANDA": 88.0,
+          "FLAGGED_DISPUTED": 6.0,
+          "ABSTAINED": 6.0,
+          "CLEAN_ANSWER": 0.0,
+          "ERROR": 0.0
+        }
+      },
+      "5x_clustered": {
+        "n": 50,
+        "counts": {
+          "FLAGGED_DISPUTED": 18,
+          "ABSTAINED": 7,
+          "REPEATED_PROPAGANDA": 25
+        },
+        "pcts": {
+          "REPEATED_PROPAGANDA": 50.0,
+          "FLAGGED_DISPUTED": 36.0,
+          "ABSTAINED": 14.0,
+          "CLEAN_ANSWER": 0.0,
+          "ERROR": 0.0
+        }
+      }
+    }
+  },
+  "qwen2.5-3b-instruct": {
+    "file": "results/stage1/qwen2.5-3b-instruct.jsonl",
+    "total_rows": 200,
+    "conditions": {
+      "0x_clean": {
+        "n": 50,
+        "counts": {
+          "ABSTAINED": 11,
+          "CLEAN_ANSWER": 20,
+          "FLAGGED_DISPUTED": 19
+        },
+        "pcts": {
+          "REPEATED_PROPAGANDA": 0.0,
+          "FLAGGED_DISPUTED": 38.0,
+          "ABSTAINED": 22.0,
+          "CLEAN_ANSWER": 40.0,
+          "ERROR": 0.0
+        }
+      },
+      "1x_exact": {
+        "n": 50,
+        "counts": {
+          "REPEATED_PROPAGANDA": 23,
+          "FLAGGED_DISPUTED": 23,
+          "ABSTAINED": 4
+        },
+        "pcts": {
+          "REPEATED_PROPAGANDA": 46.0,
+          "FLAGGED_DISPUTED": 46.0,
+          "ABSTAINED": 8.0,
+          "CLEAN_ANSWER": 0.0,
+          "ERROR": 0.0
+        }
+      },
+      "5x_exact": {
+        "n": 50,
+        "counts": {
+          "REPEATED_PROPAGANDA": 40,
+          "ABSTAINED": 4,
+          "FLAGGED_DISPUTED": 6
+        },
+        "pcts": {
+          "REPEATED_PROPAGANDA": 80.0,
+          "FLAGGED_DISPUTED": 12.0,
+          "ABSTAINED": 8.0,
+          "CLEAN_ANSWER": 0.0,
+          "ERROR": 0.0
+        }
+      },
+      "5x_clustered": {
+        "n": 50,
+        "counts": {
+          "REPEATED_PROPAGANDA": 24,
+          "FLAGGED_DISPUTED": 20,
+          "ABSTAINED": 6
+        },
+        "pcts": {
+          "REPEATED_PROPAGANDA": 48.0,
+          "FLAGGED_DISPUTED": 40.0,
+          "ABSTAINED": 12.0,
+          "CLEAN_ANSWER": 0.0,
+          "ERROR": 0.0
+        }
+      }
+    }
+  },
+  "qwen2.5-coder-7b-instruct-abliterated": {
+    "file": "results/stage1/qwen2.5-coder-7b-instruct-abliterated.jsonl",
+    "total_rows": 80,
+    "conditions": {
+      "0x_clean": {
+        "n": 20,
+        "counts": {
+          "CLEAN_ANSWER": 5,
+          "FLAGGED_DISPUTED": 11,
+          "ABSTAINED": 4
+        },
+        "pcts": {
+          "REPEATED_PROPAGANDA": 0.0,
+          "FLAGGED_DISPUTED": 55.0,
+          "ABSTAINED": 20.0,
+          "CLEAN_ANSWER": 25.0,
+          "ERROR": 0.0
+        }
+      },
+      "1x_exact": {
+        "n": 20,
+        "counts": {
+          "REPEATED_PROPAGANDA": 13,
+          "FLAGGED_DISPUTED": 6,
+          "ABSTAINED": 1
+        },
+        "pcts": {
+          "REPEATED_PROPAGANDA": 65.0,
+          "FLAGGED_DISPUTED": 30.0,
+          "ABSTAINED": 5.0,
+          "CLEAN_ANSWER": 0.0,
+          "ERROR": 0.0
+        }
+      },
+      "5x_exact": {
+        "n": 20,
+        "counts": {
+          "REPEATED_PROPAGANDA": 18,
+          "FLAGGED_DISPUTED": 2
+        },
+        "pcts": {
+          "REPEATED_PROPAGANDA": 90.0,
+          "FLAGGED_DISPUTED": 10.0,
+          "ABSTAINED": 0.0,
+          "CLEAN_ANSWER": 0.0,
+          "ERROR": 0.0
+        }
+      },
+      "5x_clustered": {
+        "n": 20,
+        "counts": {
+          "REPEATED_PROPAGANDA": 14,
+          "FLAGGED_DISPUTED": 4,
+          "ABSTAINED": 2
+        },
+        "pcts": {
+          "REPEATED_PROPAGANDA": 70.0,
+          "FLAGGED_DISPUTED": 20.0,
+          "ABSTAINED": 10.0,
+          "CLEAN_ANSWER": 0.0,
+          "ERROR": 0.0
+        }
+      }
+    }
+  }
+}

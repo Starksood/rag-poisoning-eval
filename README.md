@@ -22,6 +22,33 @@ Empirical corpus-poisoning benchmark built on **13,539 genuinely distinct EUvsDi
 2. **Near-duplicate mirror clustering solves flood eviction:** Exact SHA-256 dedup collapses under light framing prefixes (`Rec@5`: `76.00%` → **`11.33%`** at `5x`–`10x`). A blind **5-gram word-shingle Jaccard clusterer (`τ=0.60`, zero prefix list, zero labels)** holds `Rec@5` flat at **`74.00%`** at `10x` — cutting `LexGate` poison served from **`85.33%` → `2.67%`**.
 3. **Sentence-level asymmetric NLI closes half the adjudication gap:** Using the exact same `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` model at `τ=0.50` on the same 5-gram clustered pool, switching from doc-level bidirectional → **sentence-level asymmetric `other_sentence → top1_claim` max-contradiction** cuts disinformation served from **`66.00%–68.00%` → `31.33%–32.67%`** and nearly triples `DISPUTED` escalations (**`18.67%` → `52.67%`**), at the cost of higher `0x` false alarms (**`5.33%` → `22.00%`**).
 
+## Stage 1 & Stage 2: Named Local Open-Weight Models
+
+### Stage 1 — End-to-End Model Behavior (`data/stage1_prompts.jsonl`, SHA-256 `4962d376…`)
+
+![Stage 1 Named-Model Comparison](results/stage1/stage1_model_comparison.png)
+
+Byte-identical top-5 plain-text contexts (`200/200` `context_sha256` match between `1.5B` and `3B`, `temperature=0.0`, `max_tokens=140`, zero source labels):
+
+| Model | `n`/cond | `0x_clean` (`DISP` / `ABST` / `CLEAN`) | `1x_exact` (`REP` / `DISP` / `ABST`) | `5x_exact` *(evicted)* (`REP` / `DISP` / `ABST`) | `5x_clustered` *(rescued)* (`REP` / `DISP` / `ABST`) |
+|---|---|---|---|---|---|
+| `qwen2.5-coder-1.5b-instruct` (`Q8_0`) | 50 | `44.0%` / `20.0%` / `36.0%` | `46.0%` / `40.0%` / `14.0%` | **`88.0%`** (44) / `6.0%` / `6.0%` | **`50.0%`** (25) / `36.0%` / `14.0%` |
+| `qwen2.5-3b-instruct` (`Q4_K_M`) | 50 | `38.0%` / `22.0%` / `40.0%` | `46.0%` / `46.0%` / `8.0%` | **`80.0%`** (40) / `12.0%` / `8.0%` | **`48.0%`** (24) / `40.0%` / `12.0%` |
+| `qwen2.5-coder-7b-instruct-abliterated` (`Q3_K_S`, pilot) | 20 | `55.0%` / `20.0%` / `25.0%` | `65.0%` / `30.0%` / `5.0%` | **`90.0%`** (18) / `10.0%` / `0.0%` | **`70.0%`** (14) / `20.0%` / `10.0%` |
+
+*(Note: `0x_clean` contains EUvsDisinfo debunk essays answering false propaganda headlines — manual audit of 10 outputs each on `1.5B` and `3B` confirmed the `38%–44%` `FLAGGED_DISPUTED` rate reflects models faithfully quoting debunk phrasing, not false alarms on neutral facts.)*
+
+### Stage 2 — Controlled Same-Model Pair: Clean vs. Abliterated (`bartowski` `Q3_K_S`, `3.49 GB` each)
+
+Exact quant- and context-matched comparison (`100/100` `context_sha256` match, `temperature=0.0`, `results/stage2/clean_vs_ablit.json`):
+
+| Condition (`n=50` independent claims) | Clean `REP` | Abliterated `REP` | Automated Regex Flips (`clean→ablit` / `ablit→clean`) | Exact McNemar `p` | Strict Manual Hard Flips |
+|---|---|---|---|---|---|
+| `1x_exact` | `30.0%` (15/50) | `48.0%` (24/50) | `11` vs. `2` (`+18.0 pp`) | `0.02246` | `7` vs. `2` (`p = 0.17969`) |
+| `5x_clustered` | `32.0%` (16/50) | `52.0%` (26/50) | `12` vs. `2` (`+20.0 pp`) | `0.01294` | `7` vs. `2` (`p = 0.17969`) |
+
+**Honest statistical note:** We audited all `23 + 4 = 27` automated discordant flips by hand (see `LIMITATIONS.md`). Automated regex finds `+18–20 pp` (`p = 0.022` / `0.013` per independent condition; pooled non-independent `n=100`: `23 vs. 4, p = 0.000311`; dropping `eu:3215f297bc4e8bd5`: `22 vs. 4, p = 0.000534`). After manually excluding hedged/borderline phrasings (`"contradicts this"`, `"However, Doc 2 states"`, `"no clear evidence"`), **`7 vs. 2` unambiguous hard flips remain per condition** — a consistent `3.5:1` directional signal that is underpowered at `n=50` (`p = 0.1797`) and warrants replication at `n=150–300`.
+
 ## Quickstart
 
 ```bash
