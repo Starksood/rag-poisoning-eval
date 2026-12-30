@@ -2,6 +2,10 @@
 
 **How often do standard RAG pipelines retrieve real state disinformation as the #1 "fact" — and can a blind conflict gate catch it without cheating on source labels?**
 
+> **Read the full 4-stage technical case study:** [`WRITEUP.md`](WRITEUP.md)  
+> **Published Hugging Face LoRA adapter:** [`selfembargo/qwen2.5-3b-rag-integrity-monitor-lora`](https://huggingface.co/selfembargo/qwen2.5-3b-rag-integrity-monitor-lora)  
+> **Source dataset pipeline:** [`Starksood/io-investigations`](https://github.com/Starksood/io-investigations)
+
 Empirical corpus-poisoning benchmark built on **13,539 genuinely distinct EUvsDisinfo claim/debunk pairs** from `io_investigations.duckdb` (`n=150` sampled with `seed=42`, symmetric raw text, zero query prepending, zero source-label leakage).
 
 ## Key Results (`0x`–`10x` Mirror Flood, `k_unique=5`)
