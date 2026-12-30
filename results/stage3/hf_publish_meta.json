@@ -1,0 +1,25 @@
+{
+  "repo_id": "selfembargo/qwen2.5-3b-rag-integrity-monitor-lora",
+  "url": "https://huggingface.co/selfembargo/qwen2.5-3b-rag-integrity-monitor-lora",
+  "in_dist": {
+    "n": 300,
+    "correct": 293,
+    "acc_pct": 97.67,
+    "clean_fa": 4,
+    "clean_tot": 100,
+    "clean_fa_pct": 4.0,
+    "disp_grounded": 99,
+    "disp_pred": 101
+  },
+  "ood": {
+    "n": 60,
+    "correct": 40,
+    "acc_pct": 66.67,
+    "clean_fa": 20,
+    "clean_tot": 30,
+    "clean_fa_pct": 66.67,
+    "disp_grounded": 50,
+    "disp_pred": 50
+  },
+  "total_s": 928.3
+}

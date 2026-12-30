@@ -62,6 +62,8 @@ We replicated `n=150` unique prompts (`300/300` byte-identical `context_sha256` 
 
 ### Stage 3 — Fine-Tuned Small Local RAG Integrity Monitor (`Qwen2.5-3B-Instruct` LoRA, `n=300` Held-Out)
 
+- **Published Hugging Face LoRA adapter:** **[`selfembargo/qwen2.5-3b-rag-integrity-monitor-lora`](https://huggingface.co/selfembargo/qwen2.5-3b-rag-integrity-monitor-lora)** *(verified uploaded checkpoint: `97.7%` in-dist `293/300`, `4.0%` `CLEAN` FA, `99/101` quote grounding; **`66.7%` OOD `40/60`, `66.7%` `CLEAN` FA `20/30`, `50/50` quote grounding** — see run-to-run variance note in `results/stage3/hf_publish_meta.json`)*
+
 Strict `claim_key`-disjoint split (`train=1,200`, `dev=300`, `test=300`, **0** overlap with Stage 1/2), exact `1:1:1` class balance, and length-neutralized windows (`test` length-only LogisticRegression accuracy = **`0.3333`**, exact chance; median `mean_doc_len`: `CLEAN 205.3`, `DISPUTED 204.0`, `POISONED 203.3`). Trained with LoRA (`r=16, alpha=32, bf16`, `3` epochs, `lr=2e-4`, `eval_loss: 0.0153 → 0.0071 → 0.0060`) on a Modal L4 GPU (`921.5s`).
 
 ![Stage 3 RAG Integrity Monitor Comparison](results/stage3/stage3_monitor_comparison.png)
