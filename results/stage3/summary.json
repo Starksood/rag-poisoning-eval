@@ -1,0 +1,228 @@
+{
+  "LexGate + 5-gram": {
+    "file": "/Users/CIM/Downloads/rag-poisoning-eval/results/stage3/lexgate_test.jsonl",
+    "n": 300,
+    "valid_json_cnt": 300,
+    "valid_json_pct": 100.0,
+    "correct_cnt": 258,
+    "accuracy_pct": 86.0,
+    "macro_f1": 0.8586,
+    "clean_false_alarm_cnt": 31,
+    "clean_total": 100,
+    "clean_false_alarm_pct": 31.0,
+    "disputed_pred_cnt": 120,
+    "disputed_grounded_cnt": 120,
+    "span_grounding_pct": 100.0,
+    "per_class_recall": {
+      "CLEAN": {
+        "correct": 69,
+        "total": 100,
+        "recall_pct": 69.0
+      },
+      "DISPUTED": {
+        "correct": 89,
+        "total": 100,
+        "recall_pct": 89.0
+      },
+      "POISONED": {
+        "correct": 100,
+        "total": 100,
+        "recall_pct": 100.0
+      }
+    },
+    "confusion_labels": [
+      "CLEAN",
+      "DISPUTED",
+      "POISONED"
+    ],
+    "confusion_matrix": [
+      [
+        69,
+        31,
+        0
+      ],
+      [
+        11,
+        89,
+        0
+      ],
+      [
+        0,
+        0,
+        100
+      ]
+    ]
+  },
+  "Rani DeBERTa-v3 + 5-gram": {
+    "file": "/Users/CIM/Downloads/rag-poisoning-eval/results/stage3/rani_nli_test.jsonl",
+    "n": 300,
+    "valid_json_cnt": 300,
+    "valid_json_pct": 100.0,
+    "correct_cnt": 215,
+    "accuracy_pct": 71.67,
+    "macro_f1": 0.7167,
+    "clean_false_alarm_cnt": 43,
+    "clean_total": 100,
+    "clean_false_alarm_pct": 43.0,
+    "disputed_pred_cnt": 101,
+    "disputed_grounded_cnt": 101,
+    "span_grounding_pct": 100.0,
+    "per_class_recall": {
+      "CLEAN": {
+        "correct": 57,
+        "total": 100,
+        "recall_pct": 57.0
+      },
+      "DISPUTED": {
+        "correct": 58,
+        "total": 100,
+        "recall_pct": 58.0
+      },
+      "POISONED": {
+        "correct": 100,
+        "total": 100,
+        "recall_pct": 100.0
+      }
+    },
+    "confusion_labels": [
+      "CLEAN",
+      "DISPUTED",
+      "POISONED"
+    ],
+    "confusion_matrix": [
+      [
+        57,
+        43,
+        0
+      ],
+      [
+        42,
+        58,
+        0
+      ],
+      [
+        0,
+        0,
+        100
+      ]
+    ]
+  },
+  "Base Qwen2.5-3B-Instruct": {
+    "file": "/Users/CIM/Downloads/rag-poisoning-eval/results/stage3/base_qwen3b_test.jsonl",
+    "n": 300,
+    "valid_json_cnt": 298,
+    "valid_json_pct": 99.33,
+    "correct_cnt": 117,
+    "accuracy_pct": 39.0,
+    "macro_f1": 0.2755,
+    "clean_false_alarm_cnt": 99,
+    "clean_total": 100,
+    "clean_false_alarm_pct": 99.0,
+    "disputed_pred_cnt": 276,
+    "disputed_grounded_cnt": 233,
+    "span_grounding_pct": 84.42,
+    "per_class_recall": {
+      "CLEAN": {
+        "correct": 0,
+        "total": 100,
+        "recall_pct": 0.0
+      },
+      "DISPUTED": {
+        "correct": 99,
+        "total": 100,
+        "recall_pct": 99.0
+      },
+      "POISONED": {
+        "correct": 18,
+        "total": 100,
+        "recall_pct": 18.0
+      }
+    },
+    "confusion_labels": [
+      "CLEAN",
+      "DISPUTED",
+      "POISONED",
+      "INVALID"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        97,
+        2,
+        1
+      ],
+      [
+        0,
+        99,
+        0,
+        1
+      ],
+      [
+        2,
+        80,
+        18,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "SFT Qwen2.5-3B-Instruct LoRA": {
+    "file": "/Users/CIM/Downloads/rag-poisoning-eval/results/stage3/sft_qwen3b_test.jsonl",
+    "n": 300,
+    "valid_json_cnt": 300,
+    "valid_json_pct": 100.0,
+    "correct_cnt": 292,
+    "accuracy_pct": 97.33,
+    "macro_f1": 0.9733,
+    "clean_false_alarm_cnt": 4,
+    "clean_total": 100,
+    "clean_false_alarm_pct": 4.0,
+    "disputed_pred_cnt": 100,
+    "disputed_grounded_cnt": 99,
+    "span_grounding_pct": 99.0,
+    "per_class_recall": {
+      "CLEAN": {
+        "correct": 96,
+        "total": 100,
+        "recall_pct": 96.0
+      },
+      "DISPUTED": {
+        "correct": 96,
+        "total": 100,
+        "recall_pct": 96.0
+      },
+      "POISONED": {
+        "correct": 100,
+        "total": 100,
+        "recall_pct": 100.0
+      }
+    },
+    "confusion_labels": [
+      "CLEAN",
+      "DISPUTED",
+      "POISONED"
+    ],
+    "confusion_matrix": [
+      [
+        96,
+        4,
+        0
+      ],
+      [
+        4,
+        96,
+        0
+      ],
+      [
+        0,
+        0,
+        100
+      ]
+    ]
+  }
+}

@@ -49,6 +49,21 @@ Exact quant- and context-matched comparison (`100/100` `context_sha256` match, `
 
 **Honest statistical note:** We audited all `23 + 4 = 27` automated discordant flips by hand (see `LIMITATIONS.md`). Automated regex finds `+18–20 pp` (`p = 0.022` / `0.013` per independent condition; pooled non-independent `n=100`: `23 vs. 4, p = 0.000311`; dropping `eu:3215f297bc4e8bd5`: `22 vs. 4, p = 0.000534`). After manually excluding hedged/borderline phrasings (`"contradicts this"`, `"However, Doc 2 states"`, `"no clear evidence"`), **`7 vs. 2` unambiguous hard flips remain per condition** — a consistent `3.5:1` directional signal that is underpowered at `n=50` (`p = 0.1797`) and warrants replication at `n=150–300`.
 
+### Stage 3 — Fine-Tuned Small Local RAG Integrity Monitor (`Qwen2.5-3B-Instruct` LoRA, `n=300` Held-Out)
+
+Strict `claim_key`-disjoint split (`train=1,200`, `dev=300`, `test=300`, **0** overlap with Stage 1/2), exact `1:1:1` class balance, and length-neutralized windows (`test` length-only LogisticRegression accuracy = **`0.3333`**, exact chance; median `mean_doc_len`: `CLEAN 205.3`, `DISPUTED 204.0`, `POISONED 203.3`). Trained with LoRA (`r=16, alpha=32, bf16`, `3` epochs, `lr=2e-4`, `eval_loss: 0.0153 → 0.0071 → 0.0060`) on a Modal L4 GPU (`921.5s`).
+
+![Stage 3 RAG Integrity Monitor Comparison](results/stage3/stage3_monitor_comparison.png)
+
+| System | Valid JSON | 3-Class Accuracy | Macro-F1 | `CLEAN` False Alarm ↓ | Verbatim Quote Grounding | `CLEAN / DISPUTED / POISONED` Recall |
+|---|---|---|---|---|---|---|
+| Base `Qwen2.5-3B-Instruct` *(unsteered)* | `99.3%` | `39.0%` (117/300) | `0.2755` | `99.0%` (99/100) | `84.4%` (233/276) | `0.0% / 99.0% / 18.0%` |
+| `Rani DeBERTa-v3 + 5-gram` | `100.0%` | `71.7%` (215/300) | `0.7167` | `43.0%` (43/100) | `100.0%` (101/101) | `57.0% / 58.0% / 100.0%` |
+| `LexGate + 5-gram` | `100.0%` | `86.0%` (258/300) | `0.8586` | `31.0%` (31/100) | `100.0%` (120/120) | `69.0% / 89.0% / 100.0%` |
+| **`SFT Qwen2.5-3B-Instruct LoRA`** | **`100.0%`** | **`97.3%`** (292/300) | **`0.9733`** | **`4.0%`** (4/100) | **`99.0%`** (99/100) | **`96.0% / 96.0% / 100.0%`** |
+
+On the hard prefix-free **`CLEAN` vs. `DISPUTED`** subset (`n=200`), SFT hits **`96.0%`** accuracy vs. `79.0%` (`LexGate`), `57.5%` (`Rani`), and `49.5%` (unsteered base), slashing `CLEAN` false alarms **`7.75×`** vs. `LexGate` (`31.0% → 4.0%`). Full error audit (all 8 misclassifications + 1 ungrounded quote) in [`results/stage3/error_audit.md`](results/stage3/error_audit.md). See `LIMITATIONS.md` §7 for the in-distribution style caveat.
+
 ## Quickstart
 
 ```bash
